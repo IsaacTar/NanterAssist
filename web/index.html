@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>NanterAssist Web</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+        #plan { white-space: pre; background: #fff; padding: 10px; border: 1px solid #ccc; }
+        #response { margin-top: 20px; white-space: pre-wrap; }
+        input, button { font-size: 1em; padding: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>NanterAssist Web</h1>
+
+    <h2>Plan du campus</h2>
+    <div id="plan">
++--------------------------------------------------------------------+
+|                                                                    |
+|               +------------+                  +--------------------------------+   |
+|               |            |                  | Résidence universitaire Crous |   |
+|               |  Ginouvès  |                  +--------------------------------+   |
+|               |            |                                                      |
+|               +------------+                                       ________________|
+|                                Allée de la résidence universitaire|
+| +------------+ +----------+  +------------------------------------|
+| |Ephémère 3  | |  Rémond  |  | +----+  +--------++----+ +-------+    
+| |            | |          |  | |Weber| |Terrasse||Maier||Milliat|     
+| +------------+ +----------+  +-+----+  |Crous   |+----+-+-------+--------+    
+|      A         |  Grappin |            +--------+             |Ephémère 2|              
+|      l         |          | A+--------------------------------+    +----------------------------+
+|      l         +----------+ l|     +---------+                | A  | +-------------+            |
+|      é         | Zazzo    | l|     | Centre  |                | l  | |    BU       |            |
+|      e         |          | é|     | Sportif |                | l  | |             |            |
+|                +----------+ e| +-------------+                | é  | +-------------+            | 
+|      M         |Lefebvre  |  | |  Maison     |                | e  |                            |   
+|      u         |          | d| |  De         |                |    |-------------------------+  |
+|      s         +----------+ e| |  L'étudiant |                | b  |-----------------------+A|  |
+|      é         | Rouch    |  | +-------------+                | i  | +-------------+       |l|  |
+|  +------------+|          |l'+--------------------------------+ b  | |   Resto.U   |       |l|  |
+|  | La          +----------+ u       Allée des étudiants         l  | |   Crous     |       |é|  |
+|  |contemporaine|  Ramnoux | n+--------------------------------+ i  | +-------------+       |e|  |
+|  +------------+|          | i| +-------------+ +-------------+| o  | +-------------+       | |  |
++----------------+----------+ v| |  Veil       | |   Allais    || t  | |  Ricoeur    |       |a|  +----------+
+|                             é| +-------------+ +-------------+| h  | |  Théatre    |       |r|  | Thibert  |    
+|                             r|                                | e  | +-------------+       |t|  +----------+
+|                             s|--------------------------------| que+----------------------------+
+|                             i|--------------------------------|__________________      Entrée
+|                             t| +------++---------++---------++-------+ +-------+|     Noel Pons                           
+|                             é| |Delbot||formation||Omnisport||Ephem 1| |Gymnase||                      
+|                              | +------++---------++---------++-------+ +-------+|
+|                              |                 rue de la folie                  |
+|                              +--------------------------------------------------+
+    </div>
+
+    <h2>Pose ta question</h2>
+    <input type="text" id="question" placeholder="Ex: ALLAIS -> VEIL" size="50">
+    <button onclick="envoyerQuestion()">Envoyer</button>
+
+    <div id="response"></div>
+
+    <script>
+    async function envoyerQuestion() {
+        const question = document.getElementById('question').value;
+        document.getElementById('response').innerText = "Traitement de la question...";
+
+        try {
+            const res = await fetch("/ask", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question: question })
+            });
+            const data = await res.json();
+            document.getElementById('response').innerText = data.response;
+        } catch (err) {
+            document.getElementById('response').innerText = "Erreur : " + err;
+        }
+    }
+    </script>
+
+</body>
+</html>
+
